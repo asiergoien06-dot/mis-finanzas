@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: mis-finanzas
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: API_TOKEN
+        sync: false
+      - key: FINANCE_DATA_DIR
+        value: /var/data
+    disk:
+      name: finance-data
+      mountPath: /var/data
+      sizeGB: 1
+
