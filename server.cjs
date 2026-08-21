@@ -1,4 +1,5 @@
 const http = require('node:http');
+const https = require('node:https');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
@@ -11,6 +12,18 @@ const PUBLIC = path.join(__dirname, 'public');
 const DATA_DIR = process.env.FINANCE_DATA_DIR ? path.resolve(process.env.FINANCE_DATA_DIR) : path.join(__dirname, 'data');
 const DB = path.join(DATA_DIR, 'transactions.json');
 let firebaseAuth;
+
+function proxyFirebaseAuth(req, res) {
+  const target = 'mis-finanzas-faa6f.firebaseapp.com';
+  const headers = { ...req.headers, host: target };
+  delete headers.connection;
+  const upstream = https.request({ hostname: target, port: 443, path: req.url, method: req.method, headers }, response => {
+    res.writeHead(response.statusCode || 502, response.headers);
+    response.pipe(res);
+  });
+  upstream.on('error', () => json(res, 502, { error: 'No se pudo conectar con Firebase Authentication.' }));
+  req.pipe(upstream);
+}
 
 function getFirebaseAuth() {
   if (firebaseAuth) return firebaseAuth;
@@ -62,6 +75,7 @@ async function authenticatedUser(req) {
 async function app(req, res) {
   const url = new URL(req.url, `http://${req.headers.host}`);
   if (req.method === 'GET' && url.pathname === '/health') return json(res, 200, { ok: true });
+  if (url.pathname.startsWith('/__/auth/')) return proxyFirebaseAuth(req, res);
   const user = url.pathname.startsWith('/api/') ? await authenticatedUser(req) : null;
   if (url.pathname.startsWith('/api/') && !user) return json(res, 401, { error: 'No autorizado.' });
   if (req.method === 'GET' && url.pathname === '/api/me') return json(res, 200, { uid: user.uid, email: user.email || null });
