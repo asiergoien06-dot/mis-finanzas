@@ -49,7 +49,7 @@ function serveFile(res, pathname) {
   const file = path.normalize(path.join(PUBLIC, requested));
   if (!file.startsWith(PUBLIC) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return false;
   const types = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/manifest+json','.svg':'image/svg+xml' };
-  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'x-content-type-options': 'nosniff', 'cache-control': pathname === '/sw.js' ? 'no-cache' : 'public, max-age=3600' }); fs.createReadStream(file).pipe(res); return true;
+  res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'x-content-type-options': 'nosniff', 'cache-control': 'no-cache' }); fs.createReadStream(file).pipe(res); return true;
 }
 async function authenticatedUser(req) {
   const match = /^Bearer (.+)$/.exec(req.headers.authorization || '');
@@ -78,4 +78,3 @@ if (require.main === module) {
   http.createServer(app).listen(PORT, () => console.log(`Finanzas disponible en http://localhost:${PORT}`));
 }
 module.exports = { app, validTransaction, addTransaction };
-
