@@ -5,6 +5,9 @@
   "scripts": {
     "start": "node server.cjs",
     "test": "node --test"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.3.0"
   }
 }
 
