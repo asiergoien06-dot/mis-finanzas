@@ -1,7 +1,8 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js';
 import { browserLocalPersistence, getAuth, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, setPersistence, signInWithRedirect, signOut } from 'https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js';
 
-const app = initializeApp({ apiKey: 'AIzaSyBS5YSiirYduGWEPbXWU0Zy-CVYijGZTmo', authDomain: 'mis-finanzas-faa6f.firebaseapp.com', projectId: 'mis-finanzas-faa6f', appId: '1:697165572434:web:6de9b018e23e8b5814f28b' });
+const authDomain = ['localhost', '127.0.0.1'].includes(location.hostname) ? 'mis-finanzas-faa6f.firebaseapp.com' : location.hostname;
+const app = initializeApp({ apiKey: 'AIzaSyBS5YSiirYduGWEPbXWU0Zy-CVYijGZTmo', authDomain, projectId: 'mis-finanzas-faa6f', appId: '1:697165572434:web:6de9b018e23e8b5814f28b' });
 const auth = getAuth(app), money = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
 const form = document.querySelector('#transaction-form'), list = document.querySelector('#list'), feedback = document.querySelector('#feedback'), status = document.querySelector('#auth-status'), save = document.querySelector('#save-button'), login = document.querySelector('#google-login'), logout = document.querySelector('#logout'), loginCard = document.querySelector('#login-card'), signedCard = document.querySelector('#signed-card'), account = document.querySelector('#account'), email = document.querySelector('#account-email'), profile = document.querySelector('#profile-button'), avatar = document.querySelector('#avatar'), profileName = document.querySelector('#profile-name'), profileEmail = document.querySelector('#profile-email');
 const esc = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
