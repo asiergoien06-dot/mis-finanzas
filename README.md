@@ -43,7 +43,7 @@ Este proyecto incluye `render.yaml`. Render proporciona HTTPS mediante una URL `
 1. Sube este proyecto a un repositorio privado de GitHub.
 2. En Render, crea un **Blueprint** y selecciona ese repositorio.
 3. Confirma el servicio `mis-finanzas` y define estos secretos en Render, sin copiarlos al repositorio: `API_TOKEN`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` y `FIREBASE_PRIVATE_KEY`. Los tres valores Firebase deben pertenecer al proyecto `mis-finanzas-faa6f`; conserva los `\\n` de la clave privada.
-4. En Firebase Authentication, habilita Google y añade `mis-finanzas-utf3.onrender.com` en **Dominios autorizados**.
+4. En Firebase Authentication, habilita Google y añade `mis-finanzas-utf3.onrender.com` en **Dominios autorizados**. En Google Cloud Console, en el cliente OAuth usado por Firebase, añade también la URI de redirección `https://mis-finanzas-utf3.onrender.com/__/auth/handler`.
 5. Despliega y espera a que la comprobación `https://TU-URL/health` devuelva `{"ok":true}`.
 6. Abre `https://TU-URL`, inicia sesión con Google y registra un movimiento de prueba. Debe aparecer tu nombre y correo en la cabecera.
 7. Sustituye `TU-DOMINIO` por la URL HTTPS de Render en el Atajo de iPhone.
